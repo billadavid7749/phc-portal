@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en" data-color-scheme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Primary Health Centre</title>
+  <style>
+    /* ====== PERPLEXITY DESIGN SYSTEM ====== */
+    :root {
+      /* Primitive Color Tokens */
+      --color-white: rgba(255, 255, 255, 1);
+      --color-black: rgba(0, 0, 0, 1);
+      --color-cream-50: rgba(252, 252, 249, 1);
+      --color-cream-100: rgba(255, 255, 253, 1);
+      --color-gray-200: rgba(245, 245, 245, 1);
+      --color-gray-300: rgba(167, 169, 169, 1);
+      --color-gray-400: rgba(119, 124, 124, 1);
+      --color-slate-500: rgba(98, 108, 113, 1);
+      --color-brown-600: rgba(94, 82, 64, 1);
+      --color-charcoal-700: rgba(31, 33, 33, 1);
+      --color-charcoal-800: rgba(38, 40, 40, 1);
+      --color-slate-900: rgba(19, 52, 59, 1);
+      --color-teal-300: rgba(50, 184, 198, 1);
+      --color-teal-400: rgba(45, 166, 178, 1);
+      --color-teal-500: rgba(33, 128, 141, 1);
+      --color-teal-600: rgba(29, 116, 128, 1);
+      --color-teal-700: rgba(26, 104, 115, 1);
+      --color-teal-800: rgba(41, 150, 161, 1);
+      --color-red-400: rgba(255, 84, 89, 1);
+      --color-red-500: rgba(192, 21, 47, 1);
+      --color-orange-400: rgba(230, 129, 97, 1);
+      --color-orange-500: rgba(168, 75, 47, 1);
+
+      /* Semantic Color Tokens */
+      --color-background: var(--color-cream-50);
+      --color-surface: var(--color-cream-100);
+      --color-text: var(--color-slate-900);
+      --color-text-secondary: var(--color-slate-500);
+      --color-primary: var(--color-teal-500);
+      --color-primary-hover: var(--color-teal-600);
+      --color-border: rgba(94, 82, 64, 0.2);
+      --color-card-border: rgba(94, 82, 64, 0.12);
+      --color-success: var(--color-teal-500);
+      --color-error: var(--color-red-500);
+
+      /* Typography */
+      --font-family-base: "Inter", -apple-system, sans-serif;
+      --font-size-base: 14px;
+      --font-weight-semibold: 550;
+
+      /* Spacing & Radius */
+      --space-8: 8px;
+      --space-12: 12px;
+      --space-16: 16px;
+      --radius-base: 8px;
+      --radius-lg: 12px;
+      --radius-full: 9999px;
+
+      /* Shadows */
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04);
+    }
+
+    [data-color-scheme="dark"] {
+      --color-background: var(--color-charcoal-700);
+      --color-surface: var(--color-charcoal-800);
+      --color-text: var(--color-gray-200);
+      --color-text-secondary: rgba(167, 169, 169, 0.7);
+      --color-border: rgba(119, 124, 124, 0.3);
+    }
+
+    html { box-sizing: border-box; font-family: var(--font-family-base); font-size: var(--font-size-base); color: var(--color-text); background-color: var(--color-background); }
+    *, *::before, *::after { box-sizing: inherit; }
+    body { margin: 0; padding: 0; background: linear-gradient(135deg, rgba(33, 128, 141, 0.08), rgba(34, 197, 94, 0.06)); }
+
+    /* Layout Components */
+    .container { width: 100%; max-width: 1024px; margin: 0 auto; padding: 0 var(--space-16); }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+
+    /* Header */
+    header.phc-header { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(12px); background: rgba(252, 252, 249, 0.82); border-bottom: 1px solid rgba(33, 128, 141, 0.12); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-logo { width: 40px; height: 40px; border-radius: 14px; background: var(--color-primary); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; }
+    nav.main-nav { display: flex; gap: 12px; }
+    .nav-link { background: none; border: 1px solid transparent; padding: 6px 12px; border-radius: 20px; cursor: pointer; color: var(--color-text-secondary); transition: 0.2s; }
+    .nav-link:hover, .nav-link--active { background: rgba(33, 128, 141, 0.1); color: var(--color-primary); border-color: rgba(33, 128, 141, 0.2); }
+
+    /* Cards */
+    .card { background: var(--color-surface); border-radius: var(--radius-lg); border: 1px solid var(--color-card-border); box-shadow: var(--shadow-sm); overflow: hidden; margin-bottom: 16px; }
+    .card__header { padding: var(--space-12) var(--space-16); border-bottom: 1px solid var(--color-card-border); background: rgba(33, 128, 141, 0.05); font-weight: 600; }
+    .card__body { padding: var(--space-16); }
+
+    /* Buttons & Forms */
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 8px 16px; border-radius: 20px; font-weight: 500; cursor: pointer; border: none; transition: 0.2s; }
+    .btn--primary { background: var(--color-primary); color: white; }
+    .btn--primary:hover { background: var(--color-primary-hover); transform: translateY(-1px); }
+    .form-control { width: 100%; padding: 10px; border: 1px solid var(--color-border); border-radius: 8px; margin-top: 4px; box-sizing: border-box; }
+    .form-group { margin-bottom: 12px; }
+
+    /* Stats & Charts */
+    .stat-row { display: flex; justify-content: space-between; margin-bottom: 8px; }
+    .stat-value { font-weight: 600; }
+    .chart-placeholder { height: 160px; background: rgba(33, 128, 141, 0.03); border: 1px dashed var(--color-primary); border-radius: 10px; position: relative; }
+
+    /* Footer - UPDATED SECTION */
+    footer.site-footer { border-top: 1px solid var(--color-border); margin-top: 40px; padding: 32px 0; background: white; }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 32px; }
+    .footer-heading { font-size: 16px; font-weight: 600; margin-bottom: 12px; color: var(--color-primary); }
+    .map-box { background: rgba(33, 128, 141, 0.05); border: 1px solid var(--color-border); border-radius: 14px; padding: 16px; text-align: center; }
+    .location-text { font-style: normal; line-height: 1.6; color: var(--color-text); }
+
+    @media (max-width: 768px) { .grid-3, .grid-2, .footer-grid { grid-template-columns: 1fr; } nav.main-nav { display: none; } }
+  </style>
+</head>
+<body>
+
+  <header class="phc-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-logo">+</div>
+        <div>
+          <div class="brand-text-primary">Primary Health Centre</div>
+          <div class="brand-text-secondary">Govt. Medical Facility • 24/7 Care</div>
+        </div>
+      </div>
+      <nav class="main-nav">
+        <button class="nav-link nav-link--active">Home</button>
+        <button class="nav-link">Dashboard</button>
+        <button class="nav-link">Patient Care</button>
+        <button class="nav-link">Contact</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section style="padding: 40px 0; text-align: center;">
+      <h1>Trusted primary care, right in your community.</h1>
+      <p>Providing outpatient, emergency, and maternal health services with a dedicated team.</p>
+      <div style="display: flex; gap: 12px; justify-content: center; margin-top: 20px;">
+        <button class="btn btn--primary">Book Appointment</button>
+        <button class="btn" style="border: 1px solid var(--color-border);">View Services</button>
+      </div>
+    </section>
+
+    <section class="grid-3">
+      <article class="card">
+        <div class="card__header">OPD Visits</div>
+        <div class="card__body">
+          <div class="stat-row"><span>This Month</span><span class="stat-value">3,900</span></div>
+          <div class="stat-row"><span>Change</span><span style="color: var(--color-success);">+12% ↑</span></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card__header">IPD Admissions</div>
+        <div class="card__body">
+          <div class="stat-row"><span>Active Beds</span><span class="stat-value">14 / 20</span></div>
+          <div class="stat-row"><span>Deliveries</span><span class="stat-value">52</span></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card__header">Immunization</div>
+        <div class="card__body">
+          <div class="stat-row"><span>Coverage</span><span class="stat-value">94%</span></div>
+          <div class="stat-row"><span>Next Camp</span><span class="stat-value">Wednesday</span></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="grid-2">
+      <article class="card">
+        <div class="card__header">Quick Appointment Request</div>
+        <div class="card__body">
+          <form id="appointment-form">
+            <div class="form-group">
+              <label>Patient Name</label>
+              <input type="text" class="form-control" placeholder="Full Name" required>
+            </div>
+            <div class="form-group">
+              <label>Mobile Number</label>
+              <input type="tel" class="form-control" placeholder="10-digit number" required>
+            </div>
+            <div class="form-group">
+              <label>Service Needed</label>
+              <select class="form-control">
+                <option>General OPD</option>
+                <option>Vaccination</option>
+                <option>Maternal Check-up</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn--primary" style="width: 100%; margin-top: 10px;">Submit Request</button>
+          </form>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card__header">Health Announcements</div>
+        <div class="card__body">
+          <ul style="padding-left: 18px; line-height: 1.8;">
+            <li>Free Sugar & BP Checkup camp this Sunday.</li>
+            <li>New batch of COVID-19 boosters available.</li>
+            <li>Maintain hand hygiene to prevent seasonal flu.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-contact">
+        <h3 class="footer-heading">Hospital Contact & Address</h3>
+        <address class="location-text">
+          <strong>Primary Health Centre (PHC)</strong><br>
+          Near Main Bus Stand, Example Block Road<br>
+          Example District, State - PIN 000000<br><br>
+          <strong>OPD Hours:</strong> 9:00 AM – 4:00 PM<br>
+          <strong>Emergency:</strong> Available 24/7<br>
+          <strong>Helpline:</strong> +91-00000 00000
+        </address>
+      </div>
+      
+      <div class="footer-location">
+        <h3 class="footer-heading">Hospital Location</h3>
+        <div class="map-box">
+          <p style="margin-top: 0; font-size: 13px;">Use the link below to find our exact location and get directions:</p>
+          <a href="https://maps.app.goo.gl/9brYKDNauyTZLtk99 " target="_blank" class="btn btn--primary" style="text-decoration: none; display: inline-flex; gap: 8px;">
+            📍 Track Location on Maps
+          </a>
+          <p style="font-size: 11px; color: var(--color-text-secondary); margin-top: 12px;">
+            The PHC is located right next to the Government High School.
+          </p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="container" style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #eee; font-size: 12px; color: var(--color-text-secondary); text-align: center;">
+      © <span id="year"></span> Primary Health Centre. All rights reserved. • Licensed Govt. Facility
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    
+    document.getElementById('appointment-form').onsubmit = (e) => {
+      e.preventDefault();
+      alert('Your request has been recorded. Our desk will contact you shortly.');
+      e.target.reset();
+    };
+  </script>
+</body>
+</html>
